@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Robin Park — Cellist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --ink: #1a1610;
+    --brown: #5c4a32;
+    --gold: #b8966a;
+    --gold-light: #d4b896;
+    --muted: #8a7a68;
+    --border: #e0d8cc;
+    --nav-height: 72px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--nav-height);
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none;
+  }
+  .hamburger span { display: block; width: 24px; height: 1px; background: var(--ink); transition: 0.3s; }
+
+  /* ── PAGES ── */
+  .page { display: none; min-height: 100vh; padding-top: var(--nav-height); }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: calc(100vh - var(--nav-height));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 64px 80px 80px;
+    position: relative; z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 420px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 14px 36px;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--brown); transform: translateY(-1px); }
+
+  .btn-outline {
+    padding: 13px 36px;
+    background: transparent;
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink); cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+  .hero-right {
+    position: relative;
+    background: var(--cream);
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(184,150,106,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(92,74,50,0.1) 0%, transparent 50%);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22rem;
+    font-weight: 300;
+    color: rgba(184,150,106,0.08);
+    line-height: 1;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .hero-score-lines {
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%; transform: translateY(-50%);
+  }
+
+  .hero-score-lines div {
+    height: 1px;
+    background: rgba(184,150,106,0.18);
+    margin: 18px 0;
+  }
+
+  .hero-clef {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 9rem;
+    color: rgba(92,74,50,0.12);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    user-select: none;
+  }
+
+  /* ── SECTION LAYOUT ── */
+  .section {
+    padding: 96px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 40px;
+  }
+
+  .divider {
+    width: 48px; height: 1px;
+    background: var(--gold);
+    margin-bottom: 40px;
+  }
+
+  .section-text {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 720px;
+  }
+
+  .section-text p + p { margin-top: 20px; }
+
+  /* ── ABOUT PAGE ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-sidebar {
+    position: sticky; top: calc(var(--nav-height) + 32px);
+  }
+
+  .sidebar-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 40px;
+  }
+
+  .sidebar-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .sidebar-list {
+    list-style: none;
+  }
+
+  .sidebar-list li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+
+  .sidebar-list li:last-child { border-bottom: none; }
+
+  .sidebar-list li::before {
+    content: '—';
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .tab-btn {
+    background: none; border: none; cursor: pointer;
+    padding: 16px 32px 14px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--ink); border-bottom-color: var(--gold); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Repertoire table */
+  .repertoire-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .repertoire-table th {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .repertoire-table td {
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .repertoire-table tr:last-child td { border-bottom: none; }
+
+  .repertoire-table td:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  .repertoire-table tr:hover td { background: var(--cream); }
+
+  /* ── LESSONS PAGE ── */
+  .lessons-intro {
+    max-width: 680px;
+    margin-bottom: 64px;
+  }
+
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 64px;
+  }
+
+  .lesson-card {
+    background: var(--warm-white);
+    padding: 40px 32px;
+  }
+
+  .lesson-card-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  .lesson-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .lesson-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .pricing-section {
+    margin-top: 64px;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .pricing-card {
+    border: 1px solid var(--border);
+    padding: 40px 32px;
+    position: relative;
+    background: #fff;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .pricing-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+  .pricing-card.featured {
+    border-color: var(--gold);
+    background: var(--cream);
+  }
+
+  .pricing-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--gold);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+  }
+
+  .pricing-duration {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .pricing-amount {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .pricing-amount sup {
+    font-size: 1.2rem;
+    vertical-align: super;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+  }
+
+  .pricing-features {
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .pricing-features li {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+
+  .pricing-features li:last-child { border-bottom: none; }
+  .pricing-features li::before { content: '✓'; color: var(--gold); flex-shrink: 0; }
+
+  /* ── SCHEDULE PAGE ── */
+  .schedule-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 48px; flex-wrap: wrap; gap: 20px;
+  }
+
+  .schedule-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  #schedule-loading {
+    text-align: center;
+    padding: 80px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .schedule-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+  }
+
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .schedule-table th {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: left;
+    padding: 14px 20px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .schedule-table td {
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .schedule-table td:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .schedule-table tr:last-child td { border-bottom: none; }
+  .schedule-table tr:hover td { background: var(--cream); }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 0;
+  }
+
+  .badge-gold { background: rgba(184,150,106,0.15); color: var(--gold); }
+  .badge-dark { background: rgba(26,22,16,0.08); color: var(--ink); }
+
+  /* ── MEDIA PAGE ── */
+  .media-intro { max-width: 600px; margin-bottom: 64px; }
+
+  #media-loading {
+    text-align: center; padding: 80px; color: var(--muted); font-style: italic;
+  }
+
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .media-card {
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--cream);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .media-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+  .media-thumb {
+    aspect-ratio: 16/9;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .media-thumb iframe {
+    width: 100%; height: 100%; border: none;
+  }
+
+  .media-thumb-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    color: var(--gold);
+  }
+
+  .media-info {
+    padding: 20px 24px;
+  }
+
+  .media-type {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .media-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+    font-style: italic;
+  }
+
+  .media-subtitle {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .media-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .media-link:hover { border-bottom-color: var(--gold); }
+
+  /* ── SHEET MUSIC PAGE ── */
+  .sheet-intro { max-width: 640px; margin-bottom: 64px; }
+
+  #sheet-loading {
+    text-align: center; padding: 80px; color: var(--muted); font-style: italic;
+  }
+
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .sheet-card {
+    background: var(--warm-white);
+    padding: 32px;
+    transition: background 0.2s;
+  }
+
+  .sheet-card:hover { background: var(--cream); }
+
+  .sheet-cat {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .sheet-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .sheet-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .sheet-link {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .sheet-link:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ── CONTACT PAGE ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info { }
+
+  .contact-block {
+    margin-bottom: 40px;
+  }
+
+  .contact-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .contact-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .contact-value a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .contact-value a:hover { border-color: var(--gold); }
+
+  .contact-form {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 48px;
+  }
+
+  .form-group { margin-bottom: 24px; }
+
+  .form-label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .form-input,
+  .form-textarea {
+    width: 100%;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .form-input:focus,
+  .form-textarea:focus { border-color: var(--gold); }
+
+  .form-textarea { resize: vertical; min-height: 140px; }
+
+  .form-success {
+    display: none;
+    background: rgba(184,150,106,0.1);
+    border: 1px solid var(--gold-light);
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    color: var(--brown);
+    margin-top: 16px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: var(--cream);
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .footer-links {
+    display: flex; gap: 24px; list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── LOADING STATE ── */
+  .data-loading {
+    text-align: center; padding: 60px; color: var(--muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+  }
+
+  .spinner {
+    width: 32px; height: 32px;
+    border: 2px solid var(--border);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: var(--nav-height);
+      left: 0; right: 0;
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--border);
+      padding: 24px;
+      gap: 0;
+    }
+
+    .nav-links.open li a {
+      display: block; padding: 14px 0;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 24px; }
+
+    .section { padding: 60px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .about-sidebar { position: static; }
+    .lessons-grid, .pricing-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    footer { padding: 40px 24px; flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0; transform: translateY(16px);
+    animation: fadeIn 0.6s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in:nth-child(1) { animation-delay: 0.1s; }
+  .fade-in:nth-child(2) { animation-delay: 0.2s; }
+  .fade-in:nth-child(3) { animation-delay: 0.3s; }
+  .fade-in:nth-child(4) { animation-delay: 0.4s; }
+  .fade-in:nth-child(5) { animation-delay: 0.5s; }
+
+  select.form-input { cursor: pointer; }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-logo" onclick="showPage('home')">Robin <span>Park</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('about')">About</a></li>
+    <li><a onclick="showPage('lessons')">Lessons</a></li>
+    <li><a onclick="showPage('schedule')">Schedule</a></li>
+    <li><a onclick="showPage('media')">Media</a></li>
+    <li><a onclick="showPage('sheet-music')">Sheet Music</a></li>
+    <li><a onclick="showPage('contact')">Contact</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════ HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow fade-in">Cellist · Teacher · Arranger</div>
+      <h1 class="hero-name fade-in">Robin<br>Park</h1>
+      <p class="hero-title fade-in">The Language of the Cello</p>
+      <p class="hero-desc fade-in">
+        Dedicated to the art of the cello — in performance, pedagogy, and the creation of new arrangements that bring the instrument's voice to new repertoire.
+      </p>
+      <div class="hero-cta fade-in">
+        <button class="btn-primary" onclick="showPage('about')">Learn More</button>
+        <button class="btn-outline" onclick="showPage('contact')">Get in Touch</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-score-lines">
+        <div></div><div></div><div></div><div></div><div></div>
+      </div>
+      <div class="hero-clef">𝄡</div>
+      <div class="hero-ornament">♩</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Robin Park — Cellist</div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('about')">About</a></li>
+      <li><a onclick="showPage('lessons')">Lessons</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Robin Park. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════ ABOUT PAGE -->
+<div class="page" id="page-about">
+  <div class="section">
+    <div class="section-eyebrow">About</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('bio')">Biography</button>
+      <button class="tab-btn" onclick="switchTab('repertoire')">Repertoire</button>
+    </div>
+
+    <!-- BIO TAB -->
+    <div class="tab-panel active" id="tab-bio">
+      <div class="about-grid">
+        <div>
+          <h2 class="section-title" id="bio-title">Biography</h2>
+          <div class="divider"></div>
+          <div class="section-text" id="bio-text">
+            <div class="data-loading"><div class="spinner"></div>Loading biography…</div>
+          </div>
+        </div>
+        <div class="about-sidebar">
+          <div class="sidebar-card">
+            <h3>Highlights</h3>
+            <ul class="sidebar-list" id="bio-highlights">
+              <li>Loading…</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPERTOIRE TAB -->
+    <div class="tab-panel" id="tab-repertoire">
+      <h2 class="section-title">Repertoire</h2>
+      <div class="divider"></div>
+      <div id="repertoire-container">
+        <div class="data-loading"><div class="spinner"></div>Loading repertoire…</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Robin Park — Cellist</div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('lessons')">Lessons</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Robin Park. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════ LESSONS PAGE -->
+<div class="page" id="page-lessons">
+  <div class="section">
+    <div class="section-eyebrow">Private Instruction</div>
+    <h2 class="section-title" id="lessons-title">Cello Lessons</h2>
+    <div class="divider"></div>
+
+    <div class="lessons-intro">
+      <p class="section-text" id="lessons-intro-text">
+        <span class="data-loading" style="padding:20px 0"><span class="spinner"></span>Loading…</span>
+      </p>
+    </div>
+
+    <div id="lessons-grid-container">
+      <!-- dynamically filled -->
+    </div>
+
+    <div class="pricing-section">
+      <div class="section-eyebrow">Rates</div>
+      <h3 class="section-title" style="font-size:2rem">Lesson Pricing</h3>
+      <div class="pricing-grid" id="pricing-grid">
+        <div class="data-loading" style="grid-column:1/-1"><div class="spinner"></div>Loading rates…</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Robin Park — Cellist</div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('schedule')">Schedule</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Robin Park. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════ SCHEDULE PAGE -->
+<div class="page" id="page-schedule">
+  <div class="section">
+    <div class="schedule-header">
+      <div>
+        <div class="section-eyebrow">Upcoming</div>
+        <h2 class="section-title">Schedule &amp; Events</h2>
+      </div>
+      <p class="schedule-note" id="schedule-note">Updated from Google Sheets</p>
+    </div>
+    <div class="divider"></div>
+
+    <div id="schedule-container">
+      <div class="data-loading"><div class="spinner"></div>Loading events…</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Robin Park — Cellist</div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Robin Park. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════ MEDIA PAGE -->
+<div class="page" id="page-media">
+  <div class="section">
+    <div class="section-eyebrow">Recordings &amp; Performances</div>
+    <h2 class="section-title">Media</h2>
+    <div class="divider"></div>
+    <div class="media-intro">
+      <p class="section-text" id="media-intro-text">A collection of performances, recordings, and musical moments.</p>
+    </div>
+
+    <div id="media-container">
+      <div class="data-loading"><div class="spinner"></div>Loading media…</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Robin Park — Cellist</div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Robin Park. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════ SHEET MUSIC PAGE -->
+<div class="page" id="page-sheet-music">
+  <div class="section">
+    <div class="section-eyebrow">Arrangements &amp; Original Works</div>
+    <h2 class="section-title">Sheet Music</h2>
+    <div class="divider"></div>
+    <div class="sheet-intro">
+      <p class="section-text" id="sheet-intro-text">Original arrangements and compositions available for download or purchase.</p>
+    </div>
+
+    <div id="sheet-container">
+      <div class="data-loading"><div class="spinner"></div>Loading sheet music…</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Robin Park — Cellist</div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('contact')">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Robin Park. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════ CONTACT PAGE -->
+<div class="page" id="page-contact">
+  <div class="section">
+    <div class="section-eyebrow">Get in Touch</div>
+    <h2 class="section-title">Contact</h2>
+    <div class="divider"></div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-block">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">
+            <a href="mailto:robin.park.contact@gmail.com">robin.park.contact@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">
+            <a href="tel:+16098025814">(609) 802-5814</a>
+          </div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">
+            <a href="https://www.linkedin.com/in/robin-park-61aa98188/" target="_blank" rel="noopener">Robin Park</a>
+          </div>
+        </div>
+        <div class="contact-block" style="margin-top:48px;">
+          <p class="section-text">
+            Whether you're interested in lessons, a performance engagement, or a custom arrangement, please reach out. Robin welcomes inquiries of all kinds.
+          </p>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--ink);margin-bottom:32px;">Send a Message</h3>
+
+        <div class="form-group">
+          <label class="form-label" for="cf-name">Full Name</label>
+          <input class="form-input" type="text" id="cf-name" placeholder="Your name">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cf-email">Email Address</label>
+          <input class="form-input" type="email" id="cf-email" placeholder="you@email.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cf-subject">Subject</label>
+          <select class="form-input" id="cf-subject">
+            <option value="">— Select a topic —</option>
+            <option>Lesson Inquiry</option>
+            <option>Performance / Booking</option>
+            <option>Arrangement Commission</option>
+            <option>Sheet Music</option>
+            <option>General Question</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cf-message">Message</label>
+          <textarea class="form-textarea" id="cf-message" placeholder="Tell me more…"></textarea>
+        </div>
+
+        <button class="btn-primary" onclick="submitContactForm()" style="width:100%;text-align:center;">Send Message</button>
+
+        <div class="form-success" id="form-success">
+          ✓ &nbsp;Thank you! Your message has been sent. Robin will be in touch soon.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Robin Park — Cellist</div>
+    <ul class="footer-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('about')">About</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Robin Park. All rights reserved.</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════ SCRIPTS -->
+<script>
+// ═══════════════════════════════════════════════════════════
+// CONFIGURATION — Replace with your actual Google Sheets ID
+// ═══════════════════════════════════════════════════════════
+const SHEET_ID = 'YOUR_GOOGLE_SHEETS_ID_HERE';
+
+// Each tab in Google Sheets corresponds to a section of the website.
+// The data is fetched as CSV and parsed into objects.
+// Required sheet tabs:
+//   • Biography   — columns: Field, Value
+//   • Repertoire  — columns: Composer, Title, Category, Notes
+//   • Lessons     — columns: Type, Description, Duration, Price, Featured, Features
+//   • Schedule    — columns: Date, Title, Venue, Location, Type, Notes
+//   • Media       — columns: Type, Title, Subtitle, URL, Description
+//   • SheetMusic  — columns: Category, Title, Description, URL, Price
+
+function sheetUrl(tabName) {
+  return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
+}
+
+async function fetchSheet(tabName) {
+  const res = await fetch(sheetUrl(tabName));
+  const text = await res.text();
+  return csvParse(text);
+}
+
+function csvParse(text) {
+  const lines = text.trim().split('\n');
+  const headers = csvLine(lines[0]);
+  return lines.slice(1).map(line => {
+    const vals = csvLine(line);
+    const obj = {};
+    headers.forEach((h, i) => obj[h.trim()] = (vals[i] || '').trim());
+    return obj;
+  }).filter(r => Object.values(r).some(v => v));
+}
+
+function csvLine(line) {
+  const result = [];
+  let cur = '', inQuote = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"') {
+      if (inQuote && line[i+1] === '"') { cur += '"'; i++; }
+      else inQuote = !inQuote;
+    } else if (c === ',' && !inQuote) {
+      result.push(cur); cur = '';
+    } else cur += c;
+  }
+  result.push(cur);
+  return result;
+}
+
+// ── Navigation ──────────────────────────────────────────
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navMap = { home: 0, about: 0, lessons: 1, schedule: 2, media: 3, 'sheet-music': 4, contact: 5 };
+  const links = document.querySelectorAll('.nav-links a');
+  if (navMap[name] !== undefined) links[navMap[name]]?.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('navLinks').classList.remove('open');
+
+  if (name === 'about' && !window._bioLoaded) loadBio();
+  if (name === 'lessons' && !window._lessonsLoaded) loadLessons();
+  if (name === 'schedule' && !window._scheduleLoaded) loadSchedule();
+  if (name === 'media' && !window._mediaLoaded) loadMedia();
+  if (name === 'sheet-music' && !window._sheetLoaded) loadSheetMusic();
+}
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', (i === 0 && name === 'bio') || (i === 1 && name === 'repertoire'));
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  if (name === 'repertoire' && !window._repLoaded) loadRepertoire();
+}
+
+// ── Biography ───────────────────────────────────────────
+async function loadBio() {
+  window._bioLoaded = true;
+  try {
+    const rows = await fetchSheet('Biography');
+    // Expects rows: Field, Value
+    // Fields: Title, Paragraph1, Paragraph2, ..., Highlight1, Highlight2, ...
+    const paras = rows.filter(r => r.Field && r.Field.startsWith('Paragraph'));
+    const highlights = rows.filter(r => r.Field && r.Field.startsWith('Highlight'));
+    const titleRow = rows.find(r => r.Field === 'Title');
+
+    if (titleRow) document.getElementById('bio-title').textContent = titleRow.Value;
+
+    const bioDiv = document.getElementById('bio-text');
+    if (paras.length) {
+      bioDiv.innerHTML = paras.map(p => `<p>${p.Value}</p>`).join('');
+    } else {
+      bioDiv.innerHTML = '<p>Biography coming soon.</p>';
+    }
+
+    const hlUl = document.getElementById('bio-highlights');
+    if (highlights.length) {
+      hlUl.innerHTML = highlights.map(h => `<li>${h.Value}</li>`).join('');
+    } else {
+      hlUl.innerHTML = '<li>Highlights coming soon.</li>';
+    }
+  } catch(e) {
+    document.getElementById('bio-text').innerHTML = '<p>Unable to load biography. Please check that the Google Sheet is published and the Sheet ID is set correctly.</p>';
+    document.getElementById('bio-highlights').innerHTML = '';
+  }
+}
+
+// ── Repertoire ──────────────────────────────────────────
+async function loadRepertoire() {
+  window._repLoaded = true;
+  const el = document.getElementById('repertoire-container');
+  try {
+    const rows = await fetchSheet('Repertoire');
+    // Group by Category
+    const cats = {};
+    rows.forEach(r => {
+      const c = r.Category || 'General';
+      if (!cats[c]) cats[c] = [];
+      cats[c].push(r);
+    });
+    let html = '';
+    for (const [cat, items] of Object.entries(cats)) {
+      html += `<h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;color:var(--gold);margin:40px 0 16px;letter-spacing:0.04em;">${cat}</h3>`;
+      html += `<div class="schedule-table-wrap"><table class="repertoire-table">
+        <thead><tr><th>Work</th><th>Composer</th><th>Notes</th></tr></thead><tbody>`;
+      items.forEach(r => {
+        html += `<tr><td>${r.Title || ''}</td><td>${r.Composer || ''}</td><td>${r.Notes || ''}</td></tr>`;
+      });
+      html += '</tbody></table></div>';
+    }
+    el.innerHTML = html || '<p class="section-text">Repertoire coming soon.</p>';
+  } catch(e) {
+    el.innerHTML = '<p class="section-text">Unable to load repertoire. Check your Google Sheet configuration.</p>';
+  }
+}
+
+// ── Lessons ─────────────────────────────────────────────
+async function loadLessons() {
+  window._lessonsLoaded = true;
+  try {
+    const rows = await fetchSheet('Lessons');
+    // Expected columns: Type, Description, Duration, Price, Featured, Features (pipe-separated)
+    const intro = rows.find(r => r.Type === 'Intro');
+    if (intro) {
+      document.getElementById('lessons-intro-text').textContent = intro.Description;
+    } else {
+      document.getElementById('lessons-intro-text').textContent = 'Tailored instruction for all levels, from beginners to advanced students.';
+    }
+
+    const cards = rows.filter(r => r.Type === 'Offering');
+    const container = document.getElementById('lessons-grid-container');
+    if (cards.length) {
+      const icons = ['🎵', '🎼', '📖'];
+      container.innerHTML = `<div class="lessons-grid">${cards.map((c, i) => `
+        <div class="lesson-card">
+          <div class="lesson-card-icon">${icons[i % icons.length]}</div>
+          <h3>${c.Duration || ''}</h3>
+          <p>${c.Description || ''}</p>
+        </div>`).join('')}</div>`;
+    }
+
+    const pricing = rows.filter(r => r.Type === 'Pricing');
+    const grid = document.getElementById('pricing-grid');
+    if (pricing.length) {
+      grid.innerHTML = pricing.map(p => {
+        const featured = p.Featured === 'true' || p.Featured === 'yes' || p.Featured === '1';
+        const features = (p.Features || '').split('|').map(f => f.trim()).filter(Boolean);
+        return `<div class="pricing-card${featured ? ' featured' : ''}">
+          ${featured ? '<div class="pricing-badge">Most Popular</div>' : ''}
+          <div class="pricing-duration">${p.Duration || ''}</div>
+          <div class="pricing-amount"><sup>$</sup>${p.Price || ''}</div>
+          <ul class="pricing-features">${features.map(f => `<li>${f}</li>`).join('')}</ul>
+        </div>`;
+      }).join('');
+    } else {
+      grid.innerHTML = '<p class="section-text" style="grid-column:1/-1">Pricing info coming soon.</p>';
+    }
+  } catch(e) {
+    document.getElementById('pricing-grid').innerHTML = '<p class="section-text" style="grid-column:1/-1">Unable to load lessons info. Check your Google Sheet.</p>';
+  }
+}
+
+// ── Schedule ────────────────────────────────────────────
+async function loadSchedule() {
+  window._scheduleLoaded = true;
+  const el = document.getElementById('schedule-container');
+  try {
+    const rows = await fetchSheet('Schedule');
+    if (!rows.length) {
+      el.innerHTML = '<p class="section-text">No upcoming events at this time. Check back soon!</p>';
+      return;
+    }
+    let html = `<div class="schedule-table-wrap"><table class="schedule-table">
+      <thead><tr><th>Date</th><th>Event</th><th>Venue</th><th>Location</th><th>Type</th><th>Notes</th></tr></thead><tbody>`;
+    rows.forEach(r => {
+      const typeBadge = r.Type ? `<span class="badge badge-gold">${r.Type}</span>` : '';
+      html += `<tr>
+        <td>${r.Date || ''}</td>
+        <td>${r.Title || ''}</td>
+        <td>${r.Venue || ''}</td>
+        <td>${r.Location || ''}</td>
+        <td>${typeBadge}</td>
+        <td>${r.Notes || ''}</td>
+      </tr>`;
+    });
+    html += '</tbody></table></div>';
+    el.innerHTML = html;
+  } catch(e) {
+    el.innerHTML = '<p class="section-text">Unable to load schedule. Check your Google Sheet configuration.</p>';
+  }
+}
+
+// ── Media ───────────────────────────────────────────────
+async function loadMedia() {
+  window._mediaLoaded = true;
+  const el = document.getElementById('media-container');
+  try {
+    const rows = await fetchSheet('Media');
+    if (!rows.length) {
+      el.innerHTML = '<p class="section-text">Media coming soon.</p>';
+      return;
+    }
+    // Extract YouTube embed URL if applicable
+    function ytEmbed(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=|youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : null;
+    }
+
+    const cards = rows.map(r => {
+      const embed = ytEmbed(r.URL);
+      const thumb = embed
+        ? `<div class="media-thumb"><iframe src="${embed}" allowfullscreen loading="lazy" title="${r.Title}"></iframe></div>`
+        : `<div class="media-thumb"><div class="media-thumb-placeholder">🎵</div></div>`;
+      const link = r.URL ? `<a class="media-link" href="${r.URL}" target="_blank" rel="noopener">View ↗</a>` : '';
+      return `<div class="media-card">
+        ${thumb}
+        <div class="media-info">
+          <div class="media-type">${r.Type || 'Performance'}</div>
+          <div class="media-title">${r.Title || ''}</div>
+          <div class="media-subtitle">${r.Subtitle || ''}</div>
+          ${link}
+        </div>
+      </div>`;
+    }).join('');
+    el.innerHTML = `<div class="media-grid">${cards}</div>`;
+  } catch(e) {
+    el.innerHTML = '<p class="section-text">Unable to load media. Check your Google Sheet configuration.</p>';
+  }
+}
+
+// ── Sheet Music ─────────────────────────────────────────
+async function loadSheetMusic() {
+  window._sheetLoaded = true;
+  const el = document.getElementById('sheet-container');
+  try {
+    const rows = await fetchSheet('SheetMusic');
+    if (!rows.length) {
+      el.innerHTML = '<p class="section-text">Sheet music coming soon.</p>';
+      return;
+    }
+    const cards = rows.map(r => {
+      const link = r.URL ? `<a class="sheet-link" href="${r.URL}" target="_blank" rel="noopener">↓ Download / View</a>` : '';
+      const price = r.Price ? `<span class="badge badge-dark" style="float:right">${r.Price}</span>` : '';
+      return `<div class="sheet-card">
+        <div class="sheet-cat">${r.Category || 'Arrangement'} ${price}</div>
+        <div class="sheet-title">${r.Title || ''}</div>
+        <div class="sheet-desc">${r.Description || ''}</div>
+        ${link}
+      </div>`;
+    }).join('');
+    el.innerHTML = `<div class="sheet-grid">${cards}</div>`;
+  } catch(e) {
+    el.innerHTML = '<p class="section-text">Unable to load sheet music. Check your Google Sheet configuration.</p>';
+  }
+}
+
+// ── Contact Form ─────────────────────────────────────────
+function submitContactForm() {
+  const name = document.getElementById('cf-name').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const subject = document.getElementById('cf-subject').value;
+  const message = document.getElementById('cf-message').value.trim();
+
+  if (!name || !email || !message) {
+    alert('Please fill in your name, email, and message.');
+    return;
+  }
+
+  const mailtoLink = `mailto:robin.park.contact@gmail.com?subject=${encodeURIComponent('[Website] ' + (subject || 'Message from ' + name))}&body=${encodeURIComponent('From: ' + name + '\nEmail: ' + email + '\n\n' + message)}`;
+  window.location.href = mailtoLink;
+
+  document.getElementById('form-success').style.display = 'block';
+  document.getElementById('cf-name').value = '';
+  document.getElementById('cf-email').value = '';
+  document.getElementById('cf-subject').value = '';
+  document.getElementById('cf-message').value = '';
+}
+</script>
+</body>
+</html>
